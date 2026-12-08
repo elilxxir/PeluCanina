@@ -9,7 +9,7 @@ public class Duenio {
     private String telefono;
     private String comuna;
 
-    // Constructor para dueños nuevos (el id lo genera la base de datos)
+    // Constructor para dueños nuevos
     public Duenio(String nombreCompleto, String telefono, String comuna) throws ValidacionException {
         setNombreCompleto(nombreCompleto);
         setTelefono(telefono);
@@ -35,7 +35,7 @@ public class Duenio {
     }
 
     public void setNombreCompleto(String nombreCompleto) throws ValidacionException {
-        if (nombreCompleto == null  nombreCompleto.trim().isEmpty()) {
+        if (nombreCompleto == null || nombreCompleto.trim().isEmpty()) {
             throw new ValidacionException("El nombre completo del dueño es obligatorio.");
         }
         this.nombreCompleto = nombreCompleto.trim();
@@ -46,7 +46,7 @@ public class Duenio {
     }
 
     public void setTelefono(String telefono) throws ValidacionException {
-        if (telefono == null  !telefono.matches("[0-9]{9}")) {
+        if (telefono == null || !telefono.matches("[0-9]{9}")) {
             throw new ValidacionException("El teléfono debe tener exactamente 9 dígitos.");
         }
         this.telefono = telefono;
