@@ -1,8 +1,8 @@
-Compilación
+# Compilación
 target/
 *.class
 
-IDE
+# IDE
 .idea/
 *.iml
 .vscode/
@@ -11,6 +11,6 @@ nbproject/
 .project
 .classpath
 
-Sistema
+# Sistema
 .DS_Store
 Thumbs.db
