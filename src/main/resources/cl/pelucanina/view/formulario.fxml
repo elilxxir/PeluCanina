@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.pelucanina.controller.FormularioController"
+            stylesheets="@../css/estilos.css" styleClass="raiz" fitToWidth="true" prefWidth="560" prefHeight="680">
+    <content>
+        <VBox spacing="12" styleClass="raiz">
+            <padding>
+                <Insets top="18" right="22" bottom="18" left="22"/>
+            </padding>
+
+            <Label fx:id="lblTitulo" text="Nueva ficha" styleClass="titulo"/>
+
+            <Label text="Datos del perro" styleClass="seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="220"/>
+                </columnConstraints>
+                <Label text="Código de ficha" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="CAN-0001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Tipo de perro" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione el tipo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Nombre" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Raza" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRaza" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Edad (0 a 25 años)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtEdad" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Peso (0,5 a 90 kg)" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPeso" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <Label text="Estado" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="Datos propios del tipo" styleClass="seccion"/>
+            <HBox fx:id="paneCorto" spacing="10">
+                <Label text="Pelo corto - nivel de muda (1 a 5):"/>
+                <TextField fx:id="txtNivelMuda" prefWidth="60"/>
+                <CheckBox fx:id="chkAntipulgas" text="Antipulgas"/>
+            </HBox>
+            <HBox fx:id="paneLargo" spacing="10">
+                <Label text="Pelo largo - largo en cm (1 a 40):"/>
+                <TextField fx:id="txtLargoPelo" prefWidth="60"/>
+                <CheckBox fx:id="chkNudos" text="Nudos"/>
+            </HBox>
+            <HBox fx:id="paneRizado" spacing="10">
+                <Label text="Pelo rizado - densidad (1 a 10):"/>
+                <TextField fx:id="txtDensidad" prefWidth="60"/>
+                <ComboBox fx:id="cmbEstilo" promptText="Estilo de corte"/>
+            </HBox>
+
+            <Label text="Dueño" styleClass="seccion"/>
+            <HBox spacing="10">
+                <ComboBox fx:id="cmbDuenio" HBox.hgrow="ALWAYS" maxWidth="Infinity" promptText="Elegir un dueño ya registrado"/>
+                <Button fx:id="btnNuevoDuenio" text="Dueño nuevo" onAction="#nuevoDuenio" styleClass="boton-secundario"/>
+            </HBox>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="220"/>
+                </columnConstraints>
+                <Label text="Nombre completo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDuenioNombre" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Teléfono (9 dígitos)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDuenioTelefono" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Comuna" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDuenioComuna" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="btnCancelar" text="Cancelar" onAction="#cancelar" styleClass="boton-secundario"/>
+                <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar"/>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>
