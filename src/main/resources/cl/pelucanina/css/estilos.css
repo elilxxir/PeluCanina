@@ -1,0 +1,88 @@
+/* Hoja de estilos de PeluCanina (tema acuático / peluquería) */
+
+.raiz {
+    -fx-background-color: #f3f8fb;
+    -fx-font-family: "Segoe UI", "Arial";
+    -fx-font-size: 13px;
+}
+
+.cabecera {
+    -fx-background-color: #2f7fa3;
+}
+
+.titulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d4f68;
+}
+
+.cabecera .titulo {
+    -fx-text-fill: white;
+}
+
+.seccion {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2f7fa3;
+}
+
+.button {
+    -fx-background-color: #2f7fa3;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 7 16 7 16;
+}
+
+.button:hover {
+    -fx-background-color: #256785;
+}
+
+.boton-peligro {
+    -fx-background-color: #c0504d;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #a23f3c;
+}
+
+.boton-secundario {
+    -fx-background-color: #8aa4b3;
+}
+
+.text-field, .combo-box {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #b7cfdb;
+}
+
+.table-view .column-header {
+    -fx-background-color: #d6e8f1;
+    -fx-font-weight: bold;
+}
+
+/* Cada estado tiene su propio color de fila */
+.table-row-cell.fila-agendado {
+    -fx-background-color: #e3eefb;
+}
+
+.table-row-cell.fila-peluqueria {
+    -fx-background-color: #fff1cf;
+}
+
+.table-row-cell.fila-listo {
+    -fx-background-color: #dcf4e1;
+}
+
+.table-row-cell.fila-retirado {
+    -fx-background-color: #e4e4e4;
+    -fx-opacity: 0.8;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #2f7fa3;
+}
+
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
